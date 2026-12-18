@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}List{% endblock %}
+
+{% block content %}
+    <h1>All_list</h1>
+
+    {% for i in  posts %}
+        <div class="ala">
+            {% if i.image %}
+                <img src="{{ i.image.url }}">
+            {% else %}
+                <p>No photo</p>
+            {% endif %}
+            <p>title: {{ i.title }}</p>
+            <p>content :{{ i.content }}</p>
+            <p>Author: {{ i.author.name }}</p>
+            <p>Email:{{i.author.email}} </p>
+        </div>
+    {% empty %}
+        <p>No is yet.</p>
+    {% endfor %}
+{% endblock %}
